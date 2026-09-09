@@ -25,6 +25,7 @@ function Sobre() {
 
   return (
     <Flex
+      id="sobre"
       justify="center"
       align="center"
       style={appTheme.sobreSection}>

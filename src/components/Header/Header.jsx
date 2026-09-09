@@ -2,12 +2,12 @@ import { Button } from 'antd';
 import { Nav, ImgLogo } from "./styled";
 
 const NavItens = [
-  { id: '1', label: 'Inicio' },
-  { id: '2', label: 'Sobre' },
-  { id: '3', label: 'Projetos' },
-  { id: '4', label: 'Experiencias' },
-  { id: '5', label: 'Feedbacks' },
-  { id: '6', label: 'Contato' },
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'sobre', label: 'Sobre' },
+  { id: 'projetos', label: 'Projetos' },
+  // { id: 'experiencias', label: 'Experiencias' },
+  // { id: 'feedbacks', label: 'Feedbacks' },
+  { id: 'contato', label: 'Contato' },
 ]
 
 function Header() {
@@ -15,7 +15,7 @@ function Header() {
   return (
     <Nav className='margin-left-right-80porc'>
       <div>
-        <ImgLogo src="/gemini-svg.svg" alt='Logo do Matheus Benevenuto'/>
+        <ImgLogo src="/gemini-svg.svg" alt='Logo do Matheus Benevenuto' />
       </div>
 
       <div>
@@ -24,6 +24,7 @@ function Header() {
             className='btnAncora'
             type='link'
             key={id}
+            href={`#${id}`}
           >
             {label}
           </Button>

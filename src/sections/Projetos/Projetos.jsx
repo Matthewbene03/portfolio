@@ -16,10 +16,11 @@ export default function Projetos() {
 
   return (
     <Flex
+      id="projetos"
       vertical
       justify="center"
       align="flex-start"
-      style={appTheme.tecnologiaSection}>
+      style={appTheme.projetoSection}>
       <SectionTitle
         sobreTitulo={sobreTitulo}
         titulo={titulo}

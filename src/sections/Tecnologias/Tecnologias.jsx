@@ -16,6 +16,7 @@ export default function Tecnologias() {
 
   return (
     <Flex
+      id="tecnologias"
       vertical
       justify="center"
       align="flex-start"

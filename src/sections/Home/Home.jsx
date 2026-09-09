@@ -16,6 +16,7 @@ export default function Home() {
 
   return (
     <Flex
+      id="inicio"
       justify="center"
       align="center"
       style={appTheme.homeSection}>
