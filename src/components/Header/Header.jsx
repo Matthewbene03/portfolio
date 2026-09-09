@@ -12,6 +12,14 @@ const NavItens = [
 
 function Header() {
 
+  const handleScroll = (id) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
+
+    window.history.replaceState(null, "", window.location.pathname);
+  };
+
   return (
     <Nav className='margin-left-right-80porc'>
       <div>
@@ -24,7 +32,7 @@ function Header() {
             className='btnAncora'
             type='link'
             key={id}
-            href={`#${id}`}
+            onClick={() => handleScroll(id)}
           >
             {label}
           </Button>

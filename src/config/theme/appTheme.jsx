@@ -12,7 +12,6 @@ const appTheme = {
     },
     contentStyle: {
         flex: 1,
-        border: '2px solid red',
     },
     layoutStyle: {
         overflow: 'hidden',
@@ -23,7 +22,6 @@ const appTheme = {
         padding: '0px clamp(24px, 10.42vw, 150px)',
         margin: '0 auto',
         color: color.colorTextBase,
-        border: '2px solid blue',
     },
     homeSectionTexto: {
         width: '40%',
@@ -39,7 +37,6 @@ const appTheme = {
         width: '100%',
         padding: '110px clamp(24px, 10.42vw, 150px)',
         color: color.colorTextBase,
-        border: '2px solid blue',
     },
     sobreSectionTexto: {
         width: '40%',
@@ -61,7 +58,6 @@ const appTheme = {
         padding: '110px clamp(24px, 10.42vw, 150px)',
         margin: '50px auto',
         color: color.colorTextBase,
-        border: '2px solid blue',
     },
     contatoSection: {
         width: '100%',
