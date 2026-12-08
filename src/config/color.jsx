@@ -3,11 +3,13 @@ export const colorPrimary = "#31235e";
 export const colorSuccess = "#36cc18";
 export const colorError = "#ff0000";
 export const colorInfo = "#7b6daa";
-export const colorLink = '#7b6daa';
+export const colorLink = '#d4c6ff';
 export const colorBgBase = '#050d1b';
 export const colorHeaderFooter = '#030a16';
 export const colorCard = "#050d1b";
+export const colorBorderSecondary = "#ae85ff";
 export const colorTextBase = '#f4f2ed';
+
 
 //Cores
 export const CorBlack = "##090e16";

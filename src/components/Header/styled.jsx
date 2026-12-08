@@ -65,7 +65,7 @@ export const DivLogo = styled.div`
 `
 
 export const Nome = styled.p`
-  color: ${color.colorPrimary};
+  color: ${color.colorLink};
   font-family: "Oswald", sans-serif;
   font-size: 18px;
 `

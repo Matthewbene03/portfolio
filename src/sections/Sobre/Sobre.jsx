@@ -5,12 +5,16 @@ import CardSobre from "../../components/CardSobre/CardSobre"
 //Arquivos de configurações da sections
 import { sobreTitulo, titulo, align, paragrafo } from "../../data/sobre";
 
+//Componentes proprios utilizados na section
+import urlSobreImg from "../../img/imagensTestes/euIa.png"
+
 //Componentes de estilos responsivos da pagina
 import {
   SobreSection,
   SobreTextColumn,
   SobreCardColumn,
   Descricao,
+  SobreImg
 } from "./style"
 
 function Sobre() {
@@ -19,6 +23,9 @@ function Sobre() {
       id="sobre"
       justify="center"
       align="center">
+      <SobreImg>
+        <img src={urlSobreImg} alt="" />
+      </SobreImg>
       <SobreTextColumn
         vertical
         justify="center"
@@ -30,12 +37,12 @@ function Sobre() {
         <Descricao>
           {paragrafo}
         </Descricao>
+        <SobreCardColumn
+          align="center"
+          justify="center">
+          <CardSobre />
+        </SobreCardColumn>
       </SobreTextColumn>
-      <SobreCardColumn
-        align="center"
-        justify="center">
-        <CardSobre />
-      </SobreCardColumn>
     </SobreSection>
   )
 }

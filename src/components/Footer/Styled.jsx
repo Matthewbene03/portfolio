@@ -56,7 +56,7 @@ export const ContainerLogo = styled.div`
 `;
 
 export const Nome = styled.p`
-  color: ${color.colorPrimary};
+  color: ${color.colorLink};
   font-family: "Oswald", sans-serif;
   font-size: 18px;
 `
@@ -66,7 +66,6 @@ export const ImgLogo = styled.img`
   height: 35px;
   filter: grayscale(100%);
   object-fit: contain;
-  color: ${color.colorPrimary};
 `;
 
 export const CopyrightText = styled.div`
