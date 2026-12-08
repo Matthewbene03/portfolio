@@ -1,13 +1,8 @@
-//Arquivos React
-import { Link } from "react-router-dom";
-
 // Arquivos do antd
 import {
   LeftOutlined,
   RightOutlined,
 } from "@ant-design/icons";
-
-import { Flex } from "antd";
 
 //Importar arquivo de estilo para o Card
 import {
@@ -23,19 +18,27 @@ import {
   StyledCarousel,
 } from "./styled";
 
+// Hook responsivo para exibir 3 cards no desktop, 2 em tablets/notebooks e 1 em celulares
+import { useResponsiveSlides } from "../../hooks/useResponsiveSlides";
+
 //Arquivos de configurações da sections
 import { cardProjetos } from "../../data/card";
+
+const PROJETOS_BREAKPOINTS = [
+  { maxWidth: 767, slides: 1 },
+  { maxWidth: 1279, slides: 2 },
+];
 
 function CardProjetos() {
   const limiteVisivel = 3;
   const deveUsarCarousel = cardProjetos.length > limiteVisivel;
+  const slidesToShow = useResponsiveSlides(PROJETOS_BREAKPOINTS, limiteVisivel);
 
   const conteudoCard = () => {
     return cardProjetos.map(({
       id,
       title,
       description,
-      tecnologiasUtilizadas,
       img,
       gitHub,
       deploy,
@@ -62,7 +65,7 @@ function CardProjetos() {
             <Descricao>{description}</Descricao>
 
             <LinksContainer
-              gap={20}
+              gap={16}
               align="center"
             >
               {gitHub.url && (
@@ -109,7 +112,8 @@ function CardProjetos() {
   return (
     <CarouselContainer>
       <StyledCarousel
-        slidesToShow={limiteVisivel}
+        key={slidesToShow}
+        slidesToShow={slidesToShow}
         slidesToScroll={1}
         arrows
         draggable

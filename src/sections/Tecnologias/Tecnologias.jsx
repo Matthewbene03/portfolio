@@ -1,32 +1,27 @@
-//Componentes do antd
-import { Flex } from "antd";
-
-// Componentes proprios utilizados para a criação da section Sobre
+// Componentes proprios utilizados para a criação da section Tecnologias
 import SectionTitle from "../../components/SectionTitle/SectionTitle"
 import CardTecnologias from "../../components/CardTecnologias/CardTecnologias"
 
-//Arquivos de configurações da sections
-import appTheme from "../../config/theme/appTheme"
+//Arquivos de configurações da section
 import { sobreTitulo, titulo, align } from "../../data/tecnologias";
 
-//Componentes de estilos da pagina
-import { Descricao, Btn } from "./style"
+//Container responsivo da section
+import { TecnologiaSection } from "./style"
 
 export default function Tecnologias() {
 
   return (
-    <Flex
+    <TecnologiaSection
       id="tecnologias"
       vertical
       justify="center"
-      align="flex-start"
-      style={appTheme.tecnologiaSection}>
+      align="flex-start">
       <SectionTitle
         sobreTitulo={sobreTitulo}
         titulo={titulo}
         align={align}
       />
       <CardTecnologias/>
-    </Flex>
+    </TecnologiaSection>
   )
 }

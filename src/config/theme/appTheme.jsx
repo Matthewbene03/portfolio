@@ -10,11 +10,17 @@ const appTheme = {
         colorBgBase: color.colorBgBase,
         colorTextBase: color.colorTextBase,
     },
+    // minWidth: 0 e overflowX: 'clip' permitem que filhos flexíveis (como carrosséis)
+    // encolham sem forçar rolagem horizontal em telas estreitas.
     contentStyle: {
         flex: 1,
+        width: '100%',
+        minWidth: 0,
     },
     layoutStyle: {
-        overflow: 'hidden',
+        minHeight: '100vh',
+        width: '100%',
+        overflowX: 'clip',
     },
     homeSection: {
         width: '100%',

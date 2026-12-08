@@ -1,31 +1,29 @@
-//Componentes do antd
-import { Flex } from "antd";
-import { ArrowRightOutlined } from "@ant-design/icons";
-
-// Componentes proprios utilizados para a criação da section Sobre
+// Componentes proprios utilizados para a criação da section Contato
 import SectionTitle from "../../components/SectionTitle/SectionTitle"
-import CardSobre from "../../components/CardSobre/CardSobre"
 
-//Arquivos de configurações da sections
-import appTheme from "../../config/theme/appTheme"
+//Arquivos de configurações da section
 import { sobreTitulo, titulo, align, paragrafo, contatos } from "../../data/contato";
 
-//Componentes de estilos da pagina
-import { Descricao, LinksContados, ContainerLinksContados } from "./style"
+//Componentes de estilos responsivos da pagina
+import {
+  ContatoSection,
+  ContatoTextColumn,
+  Descricao,
+  LinksContados,
+  ContainerLinksContados,
+} from "./style"
 
 export default function Contato() {
 
   return (
-    <Flex
+    <ContatoSection
       id="contato"
       justify="center"
-      align="center"
-      style={appTheme.contatoSection}>
-      <Flex
+      align="center">
+      <ContatoTextColumn
         vertical
         justify="center"
-        align="flex-start"
-        style={appTheme.contatoSectionTexto}>
+        align="flex-start">
         <SectionTitle
           sobreTitulo={sobreTitulo}
           titulo={titulo}
@@ -33,23 +31,22 @@ export default function Contato() {
         <Descricao>
           {paragrafo}
         </Descricao>
-      </Flex>
-      <ContainerLinksContados
-        style={appTheme.contatoSectionContatos}>
+      </ContatoTextColumn>
+      <ContainerLinksContados>
         {contatos.map(({ id, icon: Icon, title, url }) => (
           <LinksContados
             key={id}
             href={url}
             target="_blank"
-            rel="noreferrer">
-            <Icon
-              size={50} className="iconLinkContato"/>
+            rel="noreferrer"
+            aria-label={title}>
+            <Icon className="iconLinkContato"/>
             <p className="tituloLinkContato">
               {title}
             </p>
           </LinksContados>
         ))}
       </ContainerLinksContados>
-    </Flex>
+    </ContatoSection>
   )
 }

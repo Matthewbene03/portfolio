@@ -1,9 +1,3 @@
-// Arquivos do antd
-import {
-  LeftOutlined,
-  RightOutlined,
-} from "@ant-design/icons";
-
 //Importar arquivo de estilo para o Card
 import {
   Card,
@@ -13,22 +7,30 @@ import {
   StyledCarousel,
 } from "./styled"
 
+// Hook responsivo para garantir slidesToShow preciso em qualquer resolução
+import { useResponsiveSlides } from "../../hooks/useResponsiveSlides";
 
 //Arquivos de configurações da sections
 import {cardSobre} from "../../data/card";
 
+const SOBRE_BREAKPOINTS = [
+  { maxWidth: 600, slides: 1 },
+  { maxWidth: 1279, slides: 2 },
+];
+
 function CardSobre() {
+  const slidesToShow = useResponsiveSlides(SOBRE_BREAKPOINTS, 3);
+
   return (
     <CarouselContainer>
       <StyledCarousel
-        slidesToShow={3}
+        key={slidesToShow}
+        slidesToShow={slidesToShow}
         slidesToScroll={1}
-        arrows
+        arrows={false}
         draggable
         autoplay
         autoplaySpeed={2000}
-        // prevArrow={<LeftOutlined />}
-        // nextArrow={<RightOutlined />}
       >
         {cardSobre.map(({ id, icon: Icon, title, description }) => (
           <div key={id}>

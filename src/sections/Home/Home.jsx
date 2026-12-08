@@ -1,37 +1,45 @@
-import { Flex } from "antd"
-import { DownloadOutlined, GithubOutlined, LinkedinFilled, MailOutlined } from '@ant-design/icons'
+import { DownloadOutlined } from '@ant-design/icons'
 
 //Arquivos de configurações da sections
-import appTheme from "../../config/theme/appTheme"
 import { sobreTitulo, titulo, paragrafo, btnCurriculo } from "../../data/home"
 import { contatosPrincipais } from "../../data/contato"
 
 //Componentes proprios utilizados na section
-import urlImg from "../../img/imagensTestes/imgHome.webp"
+import urlImg from "../../img/imagensTestes/Programador em Espaço Tech Flutuante.png"
 
-//Arquivos de estilos para a section Home
-import { SobreTitulo, Titulo, Descricao, BtnCurriculo, BtnContatos, Img } from "./style"
+//Arquivos de estilos para a section Home (containers responsivos no style.jsx)
+import {
+  HomeSection,
+  HomeTextColumn,
+  HomeImageColumn,
+  ActionsRow,
+  SobreTitulo,
+  Titulo,
+  Descricao,
+  BtnCurriculo,
+  BtnContatos,
+  Img,
+} from "./style"
 
 export default function Home() {
 
   return (
-    <Flex
+    <HomeSection
       id="inicio"
       justify="center"
-      align="center"
-      style={appTheme.homeSection}>
-      <Flex
+      align="center">
+      <HomeTextColumn
         vertical
         justify="center"
-        align="flex-start"
-        style={appTheme.homeSectionTexto}>
+        align="flex-start">
         <SobreTitulo>{sobreTitulo}</SobreTitulo>
         <Titulo>{titulo}</Titulo>
         <Descricao>{paragrafo}</Descricao>
-        <Flex gap={"20px"}>
+        <ActionsRow>
           <BtnCurriculo
             href="/documents/curriculo/Matheus_Benevenuto_Ferreira_vaga_estagio.pdf"
-            target="_blank">
+            target="_blank"
+            rel="noreferrer">
             <DownloadOutlined /> {btnCurriculo}
           </BtnCurriculo>
 
@@ -40,19 +48,18 @@ export default function Home() {
               key={id}
               href={url}
               target="_blank"
-              rel="noreferrer">
-              <Icon
-                size={50} className="iconLinkContato" />
+              rel="noreferrer"
+              aria-label={title}>
+              <Icon className="iconLinkContato" />
             </BtnContatos>
           ))}
-        </Flex>
-      </Flex>
-      <Flex
+        </ActionsRow>
+      </HomeTextColumn>
+      <HomeImageColumn
         align="center"
-        justify="center"
-        style={appTheme.homeSectionImagem}>
-        <Img src={urlImg} alt="" />
-      </Flex>
-    </Flex>
+        justify="center">
+        <Img src={urlImg} alt="Ilustração de apresentação de Matheus Benevenuto" />
+      </HomeImageColumn>
+    </HomeSection>
   )
 }
